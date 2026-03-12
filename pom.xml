@@ -146,7 +146,8 @@
         <dependency><groupId>org.testcontainers</groupId><artifactId>kafka</artifactId><version>1.19.3</version></dependency>
         
         <!-- JSON -->
-        <dependency><groupId>org.json</groupId><artifactId>json</artifactId><version>20231013</version></dependency>
+        <!-- Note: org.json:json is NOT included as direct dependency because hazelcast shades it internally -->
+        <!-- Having both causes duplicate purl entries in SBOM which Daedalus cannot process -->
         <dependency><groupId>com.jayway.jsonpath</groupId><artifactId>json-path</artifactId><version>2.8.0</version></dependency>
         
         <!-- HTTP Clients -->
